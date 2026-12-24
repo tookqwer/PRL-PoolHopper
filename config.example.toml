@@ -1,0 +1,109 @@
+# PRL-PoolHopper — Zero-Downtime Pool-Hopping Proxy to Boost PRL Yield
+# Place this file as `config.toml` next to `prl-poolhopper.exe`.
+# Double-clicking `prl-poolhopper.exe` will auto-create `config.toml` on first launch,
+# or run via CLI:
+#   prl-poolhopper.exe run --config config.toml
+#
+# Point any third-party PRL miner (NVIDIA & AMD) to:
+#   stratum+tcp://127.0.0.1:3333
+
+[proxy]
+# Local Stratum listen address (use 0.0.0.0:3333 for LAN multi-rig mining)
+listen = "127.0.0.1:3333"
+# Seconds to keep the previous pool alive after hot-switching so in-flight shares never go stale
+grace_period_secs = 10
+connect_timeout_secs = 10
+switch_timeout_secs = 15
+# Print redacted Stratum JSON frames for debugging (wallets are always masked)
+log_traffic = false
+
+[wallet]
+# Optional: leave empty ("") to automatically inherit the wallet & worker from your miner.
+# Or set a unified PRL Taproot address (`prl1p...`) here to override across all connected rigs.
+address = ""
+worker = ""
+# Optional difficulty hint (e.g. "d=2097152") or "x"
+pass = "x"
+
+[strategy]
+# Primary PPS+ base pool: "peryn" or "kryptex"
+base_pool = "peryn"
+# Optional backup PPS+ base pool (used automatically if primary base pool is isolated)
+backup_base_pool = "kryptex"
+# Enable PROP pool-hopping to LuckyPool when round progress is favorable
+enable_luckypool = true
+# LuckyPool /api/stats polling interval (seconds)
+poll_interval_secs = 30
+# Reject stale API samples older than this (seconds)
+max_sample_age_secs = 90
+# Enter LuckyPool when progress <= entry_progress AND net PROP score beats PPS+ base
+entry_progress = 0.20
+# Exit LuckyPool back to PPS+ base when progress >= exit_progress
+exit_progress = 0.33
+# Small per-instance random threshold jitter (+/- 1%) to prevent herding stampedes (0.0 disables)
+threshold_jitter = 0.01
+# Isolate a pool after N consecutive failed switches
+failover_threshold = 3
+# Pool isolation duration (seconds)
+isolate_secs = 600
+
+[pools.peryn]
+enabled = true
+# "auto" automatically probes Asia/Europe/US nodes via TCP RTT and picks the lowest-latency server.
+# Or pin a specific regional host: hk.pool.peryn.ai | pool.peryn.ai (EU) | us.pool.peryn.ai
+host = "auto"
+port = 3443
+tls = true
+# Explicit PPS+ fee (%) used in net-score math — adjust if pool changes its fee
+fee_percent = 1.0
+fallback_ips = []
+
+[pools.kryptex]
+enabled = true
+# "auto" probes HK/SG/EU/US nodes and picks the lowest-latency server.
+# Or pin a specific host: prl-hk.kryptex.network | prl-sg.kryptex.network | prl-eu.kryptex.network | prl-us.kryptex.network
+host = "auto"
+port = 8048
+tls = true
+fee_percent = 1.0
+fallback_ips = []
+
+[pools.luckypool]
+enabled = true
+# "auto" probes HK/SG/JP/EU/US-East/US-West nodes and picks the lowest-latency server.
+# Or pin a specific host: pearl-hk.luckypool.io | pearl-sg1.luckypool.io | pearl-eu1.luckypool.io | pearl-us-east.luckypool.io
+host = "auto"
+port = 3360
+# LuckyPool 3360 uses a self-signed TLS cert; plain TCP is recommended and most stable
+tls = false
+allow_self_signed_tls = false
+stats_url = "https://pearl.luckypool.io/api/stats"
+# Explicit effective fee override (%) for net-score calculation; comment out to use API-reported fee
+fee_percent = 12.0
+# Direct IP fallback in case local DNS is poisoned and DoH is temporarily unreachable
+fallback_ips = ["103.199.106.122"]
+stats_fallback_ips = []
+
+[network]
+# Built-in DoH bypasses local DNS poisoning / TUN Fake-IP (198.18.0.x)
+doh_enabled = true
+doh_servers = ["cloudflare", "alidns", "google"]
+dns_cache_secs = 300
+
+[devfee]
+# Transparent 0.5% DevFee: 1 minute per 200 minutes, ALWAYS routed to a PPS+ base pool.
+# Allowed values: "peryn" or "kryptex" (LuckyPool is strictly forbidden for DevFee).
+base_pool = "peryn"
+
+[status]
+# Local read-only status dashboard (http://127.0.0.1:13380/) & JSON API (/status)
+# If this port is occupied, the proxy automatically tries nearby ports without failing startup.
+enabled = true
+listen = "127.0.0.1:13380"
+# Print a concise one-line status summary to the console every N seconds (0 disables)
+console_interval_secs = 30
+# Local miner HTTP API for real GPU hashrate ("auto" probes SRBMiner/BZMiner/OneZeroMiner/Spinel/redPeaRL,
+# or specify an explicit loopback URL like "http://127.0.0.1:21550", or "off")
+miner_api_url = "auto"
+# Optional manual miner hashrate (TH/s) when your miner's local API is disabled (can also be typed in Web UI)
+miner_hashrate_ths = 0.0
