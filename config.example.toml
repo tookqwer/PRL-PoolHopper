@@ -65,7 +65,8 @@ enabled = true
 host = "auto"
 port = 8048
 tls = true
-fee_percent = 1.0
+# Kryptex PPS+ fee on PRL is 3.0% (verified from pool.kryptex.com/prl/api/v1/pool/stats)
+fee_percent = 3.0
 fallback_ips = []
 
 [pools.luckypool]
