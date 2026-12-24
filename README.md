@@ -2,8 +2,8 @@
 
 English | [简体中文](README.zh-CN.md)
 
-> **Zero-Downtime Pool-Hopping Proxy to Boost Pearl (PRL) Mining Yield**  
-> Automatically routes your hashrate between **Peryn (PPS+) / Kryptex (PPS+)** and **LuckyPool (PROP)** to target an estimated **~5%–15% expected net yield uplift** over static PPS+ mining *(dynamic estimate — not fixed or guaranteed; fluctuates with pool luck, competing hopping hashrate, effective pool fees, and payout rule changes)*.  
+> **Target ~5%–15% Extra Pearl (PRL) Mining Yield** *(dynamic estimate, not fixed or guaranteed)* — **Zero-Downtime Local Stratum Pool-Hopping Proxy**  
+> Automatically routes your hashrate between **Peryn (PPS+) / Kryptex (PPS+)** and **LuckyPool (PROP)** without restarting your miner *(actual uplift varies with pool luck, competing hopping hashrate, effective pool fees, and payout rule changes)*.  
 > Native single-file Rust executables for **Windows x64** and **static Linux x64 (`musl`, zero glibc dependency — HiveOS / RaveOS / mmpOS ready)**.
 
 ---
