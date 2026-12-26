@@ -1,19 +1,29 @@
-# PRL-PoolHopper (Windows x64 / Linux / HiveOS)
+# PRL-PoolHopper — PRL 矿工通用外挂增收代理（非矿工软件）
 
 [English](README.md) | 简体中文
 
-> **目标提升约 +5% ~ +15% PRL 挖矿净收益** *（动态参考预估，非固定值、不作收益保证）* — **零停机本地 Stratum 跳池代理**  
-> 在不重启矿工的前提下自动于 **Peryn (PPS+) / Kryptex (PPS+) ⇄ LuckyPool (PROP)** 之间无缝切换 *（实际增幅会随矿池出块运气、全网跳池算力规模、矿池实际费率及结算规则实时波动）*。  
-> 原生 Rust 单文件，支持 **Windows x64** 与 **Linux x64 静态版（`musl` 零 glibc 依赖，开箱兼容 HiveOS / RaveOS / mmpOS）**。
+> [!IMPORTANT]
+> **这不是独立的挖矿内核，无需更换你正在用的矿工软件！**  
+> PRL-PoolHopper 是一个独立于矿工之外的**轻量本地跳池插件/代理**：保留你原有的矿工软件（**SRBMiner-Multi / BZMiner / KRig / SpinelMiner / redPeaRL / PeakMiner / OneZeroMiner**）与显卡超频设置，只需额外运行本程序并把矿池地址改为 `127.0.0.1:3333`，即可在 **0 停机、不重启矿工** 的前提下自动于 **Peryn (PPS+) / Kryptex (PPS+) ⇄ LuckyPool (PROP)** 之间无缝切换，目标获得约 **+5% ~ +15% 额外 PRL 收益** *（动态参考预估，非固定值、不作收益保证；实际增幅会随矿池出块运气、全网跳池算力规模、矿池实际费率及结算规则实时波动）*。
+
+```text
+[你原来的 PRL 矿工软件]  ──(指向 127.0.0.1:3333)──▶  [PRL-PoolHopper]  ──(0 停机自动热切)──▶  Peryn / Kryptex (PPS+) ⇄ LuckyPool (PROP)
+  （软件/超频全不变）                                  （只需额外挂上）                          （自动多赚跳池收益）
+```
+
+![PRL-PoolHopper 每日收益预估对比预览](docs/assets/yield-estimate-preview.png)
+*内置本地仪表盘（`http://127.0.0.1:13380/`）收益对比卡片示意预览；实际增幅随矿池运气、费率与全网算力实时波动。*
+
+原生 Rust 单文件，支持 **Windows x64** 与 **Linux x64 静态版（`musl` 零 glibc 依赖，开箱兼容 HiveOS / RaveOS / mmpOS）**。
 
 ---
 
 ## 核心亮点
 
 - **真正 0 停机热切池 & 0 Stale 保护**：切池时先在后台预连目标池并拿到首个新任务再无缝下发，旧池连接保留 10 秒宽限期处理在途份额——不断线、不重启矿工、不掉算力。
-- **全球最低延迟节点自动选定 + 内置 DoH**：默认 `host = "auto"`，启动时并发测速亚/欧/美节点自动选择最快服务器，内置 Cloudflare / AliDNS / Google DoH 防 DNS 污染。
+- **全球最低延迟节点自动选定 + 内置 DoH / TUN 代理自动兼容**：默认 `host = "auto"`，启动时并发测速亚/欧/美节点自动选择最快服务器；内置 Cloudflare / AliDNS / Google DoH 防 DNS 污染，并自动识别 Clash / Mihomo / Sing-box 等 TUN Fake-IP（`198.18.0.0/15`）环境原生走代理。
 - **主流 N/A 卡矿工全兼容**：仅需把矿工指向 `127.0.0.1:3333`，并附带 100% 明文弹窗确认的一键接入脚本 **`Setup-Miner.bat`**。
-- **实时日收益对比仪表盘**：内置本地只读 `http://127.0.0.1:13380/`（默认英文，右上角一键切中文），直读矿工软件本机实时算力，实时对比 **死挖基底池** vs **跳池后实得预估日收益**（PRL / USDT）。
+- **实时日收益对比 & 双矿池余额仪表盘**：内置本地只读 `http://127.0.0.1:13380/`（默认英文，右上角一键切中文），直读矿工软件本机实时算力，实时对比 **死挖基底池** vs **跳池后实得预估日收益**（PRL / USDT），并同步展示两个活跃矿池的 **已确认 + 未确认实时余额**。
 - **透明 0.5% DevFee**：固定 0.5% 时间抽水（走 PPS+ 基底池），全程日志与状态页公开可核验。
 
 ---
@@ -39,7 +49,7 @@
 ## 30 秒快速开始
 
 ### 方式 A：一键弹窗引导配置（推荐）
-1. 从 Releases 下载 `PRL-PoolHopper-v1.0.0-win-x64.zip`，核对 `SHA256SUMS.txt` 后解压；
+1. 从 [最新 Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest) 下载 `PRL-PoolHopper-v1.0.1-win-x64.zip`，核对 `SHA256SUMS.txt` 后解压；
 2. 双击 **`Setup-Miner.bat`**（100% 明文脚本，右键编辑可逐行检查）：
    - 自动识别运行中的 PRL 矿工或弹窗让你选择 `.bat` / `redpearl.toml`；
    - 弹窗展示精确改动对比由你点 **「Yes」** 确认（**绝不修改钱包地址**）；
@@ -52,7 +62,7 @@
 3. 打开 **`http://127.0.0.1:13380/`** 查看实时状态与日收益对比。
 
 ### 方式 C：Linux / HiveOS / RaveOS 矿机系统
-1. 下载解压 `PRL-PoolHopper-v1.0.0-linux-x64.tar.gz`，执行 `sudo bash install-linux.sh`（矿场多机共用加 `--lan`）即可自动注册 `systemd` 开机自启服务；
+1. 从 [最新 Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest) 下载解压 `PRL-PoolHopper-v1.0.1-linux-x64.tar.gz`，执行 `sudo bash install-linux.sh`（矿场多机共用加 `--lan`）即可自动注册 `systemd` 开机自启服务；
 2. 在 HiveOS 飞行表里把原矿工的矿池地址改为 `127.0.0.1:3333`（原生超频、风扇、看门狗 100% 保留）。详见 [docs/hiveos.zh-CN.md](docs/hiveos.zh-CN.md)。
 
 ---
