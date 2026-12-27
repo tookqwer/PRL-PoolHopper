@@ -101,8 +101,8 @@ base_pool = "peryn"
 # If this port is occupied, the proxy automatically tries nearby ports without failing startup.
 enabled = true
 listen = "127.0.0.1:13380"
-# Print a concise one-line status summary to the console every N seconds (0 disables)
-console_interval_secs = 30
+# Print a live miner-style status panel to the console every N seconds (0 disables)
+console_interval_secs = 20
 # Local miner HTTP API for real GPU hashrate ("auto" probes SRBMiner/BZMiner/OneZeroMiner/Spinel/redPeaRL,
 # or specify an explicit loopback URL like "http://127.0.0.1:21550", or "off")
 miner_api_url = "auto"
