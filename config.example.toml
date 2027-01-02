@@ -26,10 +26,12 @@ worker = ""
 pass = "x"
 
 [strategy]
-# Primary PPS+ base pool: "peryn" or "kryptex"
-base_pool = "peryn"
+# Primary PPS+ base pool: "kryptex" (largest PRL pool, default) or "peryn" (1% low-fee PPS+)
+# You can also hot-switch anytime with 0 downtime in the Web UI (http://127.0.0.1:13380/)
+# or via CLI: prl-poolhopper run --base-pool peryn
+base_pool = "kryptex"
 # Optional backup PPS+ base pool (used automatically if primary base pool is isolated)
-backup_base_pool = "kryptex"
+backup_base_pool = "peryn"
 # Enable PROP pool-hopping to LuckyPool when round progress is favorable
 enable_luckypool = true
 # LuckyPool /api/stats polling interval (seconds)

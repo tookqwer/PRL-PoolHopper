@@ -5,9 +5,11 @@
 # preserves existing config.toml on upgrade, and enables auto-start via systemd.
 #
 # Usage:
-#   sudo bash install-linux.sh              # Localhost mode (127.0.0.1:3333)
-#   sudo bash install-linux.sh --lan        # LAN farm mode (0.0.0.0:3333 & 0.0.0.0:13380)
-#   sudo bash install-linux.sh --uninstall  # Stop & remove service (keeps config backup)
+#   sudo bash install-linux.sh                      # Localhost mode, Kryptex default base pool
+#   sudo bash install-linux.sh --base peryn         # Use Peryn (1% fee) as primary base pool
+#   sudo bash install-linux.sh --lan                # LAN farm mode (0.0.0.0:3333 & 0.0.0.0:13380)
+#   sudo bash install-linux.sh --lan --base peryn   # Combine LAN + Peryn base pool
+#   sudo bash install-linux.sh --uninstall          # Stop & remove service (keeps config backup)
 # ============================================================================
 set -euo pipefail
 
@@ -33,9 +35,27 @@ if [[ "${1:-}" == "--uninstall" ]]; then
 fi
 
 LAN_MODE=false
-if [[ "${1:-}" == "--lan" ]]; then
-  LAN_MODE=true
-fi
+BASE_POOL=""
+while [[ $# -gt 0 ]]; do
+  case "$1" in
+    --lan)
+      LAN_MODE=true
+      shift
+      ;;
+    --base|--base-pool)
+      BASE_POOL="${2:-}"
+      if [[ "${BASE_POOL}" != "kryptex" && "${BASE_POOL}" != "peryn" ]]; then
+        echo "[ERROR] --base must be 'kryptex' or 'peryn' (got '${BASE_POOL}')"
+        exit 1
+      fi
+      shift 2
+      ;;
+    *)
+      echo "[ERROR] Unknown argument: $1"
+      exit 1
+      ;;
+  esac
+done
 
 BIN_SRC="${SCRIPT_DIR}/prl-poolhopper"
 if [[ ! -f "${BIN_SRC}" ]]; then
@@ -65,6 +85,16 @@ if [[ ! -f "${INSTALL_DIR}/config.toml" ]]; then
   echo "==> Created default config at ${INSTALL_DIR}/config.toml"
 else
   echo "==> Preserving existing ${INSTALL_DIR}/config.toml"
+fi
+
+if [[ -n "${BASE_POOL}" ]]; then
+  if [[ "${BASE_POOL}" == "peryn" ]]; then
+    BACKUP_POOL="kryptex"
+  else
+    BACKUP_POOL="peryn"
+  fi
+  sed -i -E '/^\[strategy\]/,/^\[/{s/^base_pool\s*=.*/base_pool = "'"${BASE_POOL}"'"/; s/^backup_base_pool\s*=.*/backup_base_pool = "'"${BACKUP_POOL}"'"/}' "${INSTALL_DIR}/config.toml"
+  echo "==> Configured primary base pool: ${BASE_POOL} (backup: ${BACKUP_POOL})"
 fi
 
 echo "==> Running self-test & config check..."

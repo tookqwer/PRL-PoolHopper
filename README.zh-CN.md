@@ -4,10 +4,10 @@
 
 > [!IMPORTANT]
 > **这不是独立的挖矿内核，无需更换你正在用的矿工软件！**  
-> PRL-PoolHopper 是一个独立于矿工之外的**轻量本地跳池插件/代理**：保留你原有的矿工软件（**SRBMiner-Multi / BZMiner / KRig / SpinelMiner / redPeaRL / PeakMiner / OneZeroMiner**）与显卡超频设置，只需额外运行本程序并把矿池地址改为 `127.0.0.1:3333`，即可在 **0 停机、不重启矿工** 的前提下自动于 **Peryn (PPS+) / Kryptex (PPS+) ⇄ LuckyPool (PROP)** 之间无缝切换，目标获得约 **+5% ~ +15% 额外 PRL 收益** *（动态参考预估，非固定值、不作收益保证；实际增幅会随矿池出块运气、全网跳池算力规模、矿池实际费率及结算规则实时波动）*。
+> PRL-PoolHopper 是一个独立于矿工之外的**轻量本地跳池插件/代理**：保留你原有的矿工软件（**SRBMiner-Multi / BZMiner / KRig / SpinelMiner / redPeaRL / PeakMiner / OneZeroMiner**）与显卡超频设置，只需额外运行本程序并把矿池地址改为 `127.0.0.1:3333`，即可在 **0 停机、不重启矿工** 的前提下自动于 **Kryptex (PPS+，默认) / Peryn (PPS+，1% 费率) ⇄ LuckyPool (PROP)** 之间无缝切换，目标获得约 **+5% ~ +15% 额外 PRL 收益** *（动态参考预估，非固定值、不作收益保证；实际增幅会随矿池出块运气、全网跳池算力规模、矿池实际费率及结算规则实时波动）*。
 
 ```text
-[你原来的 PRL 矿工软件]  ──(指向 127.0.0.1:3333)──▶  [PRL-PoolHopper]  ──(0 停机自动热切)──▶  Peryn / Kryptex (PPS+) ⇄ LuckyPool (PROP)
+[你原来的 PRL 矿工软件]  ──(指向 127.0.0.1:3333)──▶  [PRL-PoolHopper]  ──(0 停机自动热切)──▶  Kryptex / Peryn (PPS+) ⇄ LuckyPool (PROP)
   （软件/超频全不变）                                  （只需额外挂上）                          （自动多赚跳池收益）
 ```
 
@@ -23,7 +23,8 @@
 - **真正 0 停机热切池 & 0 Stale 保护**：切池时先在后台预连目标池并拿到首个新任务再无缝下发，旧池连接保留 10 秒宽限期处理在途份额——不断线、不重启矿工、不掉算力。
 - **全球最低延迟节点自动选定 + 内置 DoH / TUN 代理自动兼容**：默认 `host = "auto"`，启动时并发测速亚/欧/美节点自动选择最快服务器；内置 Cloudflare / AliDNS / Google DoH 防 DNS 污染，并自动识别 Clash / Mihomo / Sing-box 等 TUN Fake-IP（`198.18.0.0/15`）环境原生走代理。
 - **主流 N/A 卡矿工全兼容**：仅需把矿工指向 `127.0.0.1:3333`，并附带 100% 明文弹窗确认的一键接入脚本 **`Setup-Miner.bat`**。
-- **实时日收益、双池余额 & 20 秒矿工风控制台面板**：内置本地只读网页仪表盘 `http://127.0.0.1:13380/`（默认英文，右上角一键切中文），同时在命令行窗口每 **20 秒** 自动输出一块彩色对齐的状态面板——无需开浏览器即可同时查看**原矿工核心数据**（实时算力、GPU 核心/热点/显存温度、功耗与能效 GH/J、有效/过期份额）以及**原矿工看不到的跳池专属信息**（当前真实矿池、Lucky 轮次进度、热切次数、死挖 vs 跳池日收益对比、双矿池实时余额含未确认）。
+- **默认第一大池 Kryptex + 网页一键 0 停机切换基底池（Kryptex ⇄ Peryn）**：开箱默认以 **Kryptex (PPS+)** 为主基底池、**Peryn (1% 低费率)** 为自动热备池；随时可在本地网页 `http://127.0.0.1:13380/` **一键 0 停机热切** `Kryptex (3%)` / `Peryn (1%)`（自动写回 `config.toml` 并即时刷新对应矿池余额），或通过启动参数 `--base-pool peryn` 指定。
+- **实时日收益、双池余额 & 20 秒矿工风控制台面板**：内置本地网页仪表盘 `http://127.0.0.1:13380/`（默认英文，右上角一键切中文），同时在命令行窗口每 **20 秒** 自动输出一块彩色对齐的状态面板——无需开浏览器即可同时查看**原矿工核心数据**（实时算力、GPU 核心/热点/显存温度、功耗与能效 GH/J、有效/过期份额）以及**原矿工看不到的跳池专属信息**（当前真实矿池、Lucky 轮次进度、热切次数、死挖 vs 跳池日收益对比、双矿池实时余额含未确认）。
 - **透明 0.5% DevFee**：固定 0.5% 时间抽水（走 PPS+ 基底池），全程日志与状态页公开可核验。
 
 ---
@@ -49,7 +50,7 @@
 ## 30 秒快速开始
 
 ### 方式 A：一键弹窗引导配置（推荐）
-1. 从 [最新 Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest) 下载 `PRL-PoolHopper-v1.0.2-win-x64.zip`，核对 `SHA256SUMS.txt` 后解压；
+1. 从 [最新 Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest) 下载 `PRL-PoolHopper-v1.0.3-win-x64.zip`，核对 `SHA256SUMS.txt` 后解压；
 2. 双击 **`Setup-Miner.bat`**（100% 明文脚本，右键编辑可逐行检查）：
    - 自动识别运行中的 PRL 矿工或弹窗让你选择 `.bat` / `redpearl.toml`；
    - 弹窗展示精确改动对比由你点 **「Yes」** 确认（**绝不修改钱包地址**）；
@@ -62,14 +63,14 @@
 3. 打开 **`http://127.0.0.1:13380/`** 查看实时状态与日收益对比。
 
 ### 方式 C：Linux / HiveOS / RaveOS 矿机系统
-1. 从 [最新 Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest) 下载解压 `PRL-PoolHopper-v1.0.2-linux-x64.tar.gz`，执行 `sudo bash install-linux.sh`（矿场多机共用加 `--lan`）即可自动注册 `systemd` 开机自启服务；
+1. 从 [最新 Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest) 下载解压 `PRL-PoolHopper-v1.0.3-linux-x64.tar.gz`，执行 `sudo bash install-linux.sh`（加 `--base peryn` 可默认选 1% 费率 Peryn，矿场多机共用加 `--lan`）即可自动注册 `systemd` 开机自启服务；
 2. 在 HiveOS 飞行表里把原矿工的矿池地址改为 `127.0.0.1:3333`（原生超频、风扇、看门狗 100% 保留）。详见 [docs/hiveos.zh-CN.md](docs/hiveos.zh-CN.md)。
 
 ---
 
 ## 跳池策略简述
 
-- 以 **PPS+ 基底池**（Peryn 或 Kryptex，另一池自动作为故障热备）提供稳定收益底座；
+- 默认以第一大池 **Kryptex (PPS+)** 作为稳定基底，**Peryn (PPS+，1% 低费率)** 作为自动故障热备；运行中可随时在网页仪表盘一键 **0 停机热切** 主基底池（或命令行 `--base-pool peryn|kryptex`）；
 - 持续监测 **LuckyPool (PROP)** 轮次状态，在有利的早期窗口自动 0 停机切入，参考净期望收益提升约 **+5% ~ +15%** *（此为动态参考区间而非固定值，实际表现随出块运气、参与跳池的全网算力及矿池费率/规则变动而变化）*；
 - 当轮次收益效率回落时立即无缝切回 PPS+ 基底池，内置轻量随机抖动避免集中踩踏，并在矿池故障时自动熔断隔离与恢复。
 

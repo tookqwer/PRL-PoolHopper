@@ -5,10 +5,10 @@ English | [简体中文](README.zh-CN.md)
 > [!IMPORTANT]
 > **Not a standalone miner — keep using your favorite PRL miner!**  
 > PRL-PoolHopper is a lightweight **companion Stratum proxy** that runs alongside your existing miner (**SRBMiner-Multi / BZMiner / KRig / SpinelMiner / redPeaRL / PeakMiner / OneZeroMiner**).  
-> Simply point your miner's pool URL to `127.0.0.1:3333` — **no miner swap, no OC/GPU changes, zero restarts** — to automatically route hashrate between **Peryn (PPS+) / Kryptex (PPS+)** and **LuckyPool (PROP)** and target an estimated **~5%–15% extra PRL yield** *(dynamic estimate, not fixed or guaranteed; actual uplift varies with pool luck, competing hopping hashrate, effective pool fees, and payout rule changes)*.
+> Simply point your miner's pool URL to `127.0.0.1:3333` — **no miner swap, no OC/GPU changes, zero restarts** — to automatically route hashrate between **Kryptex (PPS+, default) / Peryn (PPS+, 1% fee)** and **LuckyPool (PROP)** and target an estimated **~5%–15% extra PRL yield** *(dynamic estimate, not fixed or guaranteed; actual uplift varies with pool luck, competing hopping hashrate, effective pool fees, and payout rule changes)*.
 
 ```text
-[Your Existing PRL Miner]  ──(127.0.0.1:3333)──▶  [PRL-PoolHopper]  ──(0-Downtime Hot-Switch)──▶  Peryn / Kryptex (PPS+) ⇄ LuckyPool (PROP)
+[Your Existing PRL Miner]  ──(127.0.0.1:3333)──▶  [PRL-PoolHopper]  ──(0-Downtime Hot-Switch)──▶  Kryptex / Peryn (PPS+) ⇄ LuckyPool (PROP)
   (Unchanged · Same OC)                             (Just add this)                                 (Extra Yield Automatically)
 ```
 
@@ -24,7 +24,8 @@ Native single-file Rust executables for **Windows x64** and **static Linux x64 (
 - **True Zero-Downtime Hot-Switching & 0 Stale Protection**: Pre-connects and receives the target pool's first job before switching your miner seamlessly. The previous pool stays open for a 10-second grace window so in-flight shares are routed back to the original pool — 0 disconnects, 0 restarts, 0 wasted hashrate.
 - **Global Auto Lowest-Latency Routing, Built-in DoH & TUN Auto-Detection**: Defaults to `host = "auto"` — concurrently probes Asia, Europe, and US pool servers on startup and connects to the lowest-latency node for your location, with built-in DoH (Cloudflare / AliDNS / Google) and automatic TUN / Fake-IP (`198.18.0.0/15`) proxy compatibility.
 - **Universal NVIDIA & AMD Miner Support**: Works out of the box with mainstream PRL miners simply by pointing them to `127.0.0.1:3333` — plus a 100% plaintext one-click setup script (`Setup-Miner.bat`).
-- **Live Daily Yield, Dual-Pool Balances & 20s Miner-Style Console Panel**: Built-in read-only Web Dashboard at `http://127.0.0.1:13380/` (English default + instant `EN / 中文` toggle) AND a live colored console status panel printed every **20 seconds** — showing both familiar miner stats (real-time GPU hashrate, core/hotspot/memory temps, power & GH/J efficiency, accepted/stale shares) and PRL-PoolHopper exclusives (real active pool, LuckyPool round progress, hot-switch count, Static vs Hopper daily yield gain, and Confirmed + Unconfirmed balances across both pools).
+- **Kryptex Default + One-Click 0-Downtime PPS+ Base Switch (Kryptex ⇄ Peryn)**: Starts on **Kryptex** (the #1 PRL pool) by default with **Peryn** (1% fee) as automatic failover backup — and lets you hot-switch between **`Kryptex (3%)`** and **`Peryn (1%)`** anytime with **1 click in the Web UI** (`http://127.0.0.1:13380/`, auto-saved to `config.toml`) or via CLI (`--base-pool peryn`).
+- **Live Daily Yield, Dual-Pool Balances & 20s Miner-Style Console Panel**: Built-in Web Dashboard at `http://127.0.0.1:13380/` (English default + instant `EN / 中文` toggle) AND a live colored console status panel printed every **20 seconds** — showing both familiar miner stats (real-time GPU hashrate, core/hotspot/memory temps, power & GH/J efficiency, accepted/stale shares) and PRL-PoolHopper exclusives (real active pool, LuckyPool round progress, hot-switch count, Static vs Hopper daily yield gain, and Confirmed + Unconfirmed balances across both pools).
 - **Transparent 0.5% DevFee**: Fixed 0.5% time-based schedule on a PPS+ base pool, fully visible in logs and `/status`, independently verifiable via Wireshark.
 
 ---
@@ -50,7 +51,7 @@ Detailed copy-paste launch templates for all 7 miners: [docs/miners.md](docs/min
 ## 30-Second Quick Start
 
 ### Option A: One-Click Guided Setup (Recommended)
-1. Download `PRL-PoolHopper-v1.0.2-win-x64.zip` from [Latest Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest), verify `SHA256SUMS.txt`, and extract it.
+1. Download `PRL-PoolHopper-v1.0.3-win-x64.zip` from [Latest Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest), verify `SHA256SUMS.txt`, and extract it.
 2. Double-click **`Setup-Miner.bat`** *(100% plaintext script — right-click -> Edit to inspect every line)*.
    - Automatically detects your running PRL miner or lets you pick your `.bat` / `redpearl.toml`;
    - Pops up a confirmation dialog showing the exact before/after change (**never modifies your wallet address**);
@@ -63,8 +64,8 @@ Detailed copy-paste launch templates for all 7 miners: [docs/miners.md](docs/min
 3. Open **`http://127.0.0.1:13380/`** to monitor live pool status and yield comparison.
 
 ### Option C: Linux / HiveOS / RaveOS (systemd Service)
-1. Download `PRL-PoolHopper-v1.0.2-linux-x64.tar.gz` from [Latest Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest) and extract it on your rig or LAN host.
-2. Run `sudo bash install-linux.sh` (or `sudo bash install-linux.sh --lan` for a multi-rig farm) — installs an auto-starting `systemd` service while keeping HiveOS native OC, fans, and watchdogs untouched.
+1. Download `PRL-PoolHopper-v1.0.3-linux-x64.tar.gz` from [Latest Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest) and extract it on your rig or LAN host.
+2. Run `sudo bash install-linux.sh` (add `--base peryn` to start on Peryn 1% fee, or `--lan` for a multi-rig farm) — installs an auto-starting `systemd` service while keeping HiveOS native OC, fans, and watchdogs untouched.
 3. Point your HiveOS Flight Sheet miner URL to `127.0.0.1:3333` (or `<PROXY_LAN_IP>:3333`). Full guide: [docs/hiveos.md](docs/hiveos.md).
 
 ### Useful CLI Commands
@@ -72,13 +73,14 @@ Detailed copy-paste launch templates for all 7 miners: [docs/miners.md](docs/min
 .\prl-poolhopper.exe check-config --config config.toml
 .\prl-poolhopper.exe --self-test
 .\prl-poolhopper.exe run --config config.toml
+.\prl-poolhopper.exe run --config config.toml --base-pool peryn
 ```
 
 ---
 
 ## How Pool Routing Works
 
-- Uses a steady **PPS+ base pool** (**Peryn** or **Kryptex**, with the other available as automatic backup) as your default baseline.
+- Uses **Kryptex (PPS+)** as your default baseline (with **Peryn (PPS+, 1% fee)** ready as automatic failover backup), and lets you hot-switch your primary PPS+ base pool anytime with 1 click in the Web UI (`http://127.0.0.1:13380/`) or `--base-pool peryn|kryptex`.
 - Continuously monitors **LuckyPool (PROP)** round state and automatically hot-switches your hashrate to LuckyPool during favorable early-round windows — targeting an estimated **~5%–15% expected net yield uplift** compared to staying on a static PPS+ pool *(this figure is a non-fixed theoretical/observed range that varies continuously with network hashrate, pool luck, effective fees, and competing hoppers)*.
 - Seamlessly returns to your PPS+ base pool once round efficiency declines, incorporating small per-instance randomization to reduce crowd contention and automatic failover isolation if any upstream pool becomes unreachable.
 - All user-facing thresholds and fee settings can be tuned in `config.toml`.
