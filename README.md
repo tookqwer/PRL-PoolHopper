@@ -82,6 +82,7 @@ Detailed copy-paste launch templates for all 7 miners: [docs/miners.md](docs/min
 
 - Uses **Kryptex (PPS+)** as your default baseline (with **Peryn (PPS+, 1% fee)** ready as automatic failover backup), and lets you hot-switch your primary PPS+ base pool anytime with 1 click in the Web UI (`http://127.0.0.1:13380/`) or `--base-pool peryn|kryptex`.
 - Continuously monitors **LuckyPool (PROP)** round state and automatically hot-switches your hashrate to LuckyPool during favorable early-round windows — targeting an estimated **~5%–15% expected net yield uplift** compared to staying on a static PPS+ pool *(this figure is a non-fixed theoretical/observed range that varies continuously with network hashrate, pool luck, effective fees, and competing hoppers)*.
+- **How long to run to see a steady uplift?** LuckyPool averages ~1 block every ~45–60 minutes (~24–30 rounds/day), and PROP rounds carry short-term block-luck variance (a long round on startup can delay the first hop by 1–3 hours). Run continuously for **~12–24 hours** (~15–30 rounds) for the `http://127.0.0.1:13380/` dashboard estimate to settle, and **~48–72 hours (2–3 days)** to observe a consistent net uplift in actual combined payouts across both pools.
 - Seamlessly returns to your PPS+ base pool once round efficiency declines, incorporating small per-instance randomization to reduce crowd contention and automatic failover isolation if any upstream pool becomes unreachable.
 - All user-facing thresholds and fee settings can be tuned in `config.toml`.
 
