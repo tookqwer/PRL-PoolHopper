@@ -51,7 +51,7 @@ Detailed copy-paste launch templates for all 7 miners: [docs/miners.md](docs/min
 ## 30-Second Quick Start
 
 ### Option A: One-Click Guided Setup (Recommended)
-1. Download `PRL-PoolHopper-v1.0.3-win-x64.zip` from [Latest Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest), verify `SHA256SUMS.txt`, and extract it.
+1. Download `PRL-PoolHopper-v1.0.4-win-x64.zip` from [Latest Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest), verify `SHA256SUMS.txt`, and extract it.
 2. Double-click **`Setup-Miner.bat`** *(100% plaintext script — right-click -> Edit to inspect every line)*.
    - Automatically detects your running PRL miner or lets you pick your `.bat` / `redpearl.toml`;
    - Pops up a confirmation dialog showing the exact before/after change (**never modifies your wallet address**);
@@ -64,7 +64,7 @@ Detailed copy-paste launch templates for all 7 miners: [docs/miners.md](docs/min
 3. Open **`http://127.0.0.1:13380/`** to monitor live pool status and yield comparison.
 
 ### Option C: Linux / HiveOS / RaveOS (systemd Service)
-1. Download `PRL-PoolHopper-v1.0.3-linux-x64.tar.gz` from [Latest Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest) and extract it on your rig or LAN host.
+1. Download `PRL-PoolHopper-v1.0.4-linux-x64.tar.gz` from [Latest Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest) and extract it on your rig or LAN host.
 2. Run `sudo bash install-linux.sh` (add `--base peryn` to start on Peryn 1% fee, or `--lan` for a multi-rig farm) — installs an auto-starting `systemd` service while keeping HiveOS native OC, fans, and watchdogs untouched.
 3. Point your HiveOS Flight Sheet miner URL to `127.0.0.1:3333` (or `<PROXY_LAN_IP>:3333`). Full guide: [docs/hiveos.md](docs/hiveos.md).
 

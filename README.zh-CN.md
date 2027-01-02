@@ -50,7 +50,7 @@
 ## 30 秒快速开始
 
 ### 方式 A：一键弹窗引导配置（推荐）
-1. 从 [最新 Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest) 下载 `PRL-PoolHopper-v1.0.3-win-x64.zip`，核对 `SHA256SUMS.txt` 后解压；
+1. 从 [最新 Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest) 下载 `PRL-PoolHopper-v1.0.4-win-x64.zip`，核对 `SHA256SUMS.txt` 后解压；
 2. 双击 **`Setup-Miner.bat`**（100% 明文脚本，右键编辑可逐行检查）：
    - 自动识别运行中的 PRL 矿工或弹窗让你选择 `.bat` / `redpearl.toml`；
    - 弹窗展示精确改动对比由你点 **「Yes」** 确认（**绝不修改钱包地址**）；
@@ -63,7 +63,7 @@
 3. 打开 **`http://127.0.0.1:13380/`** 查看实时状态与日收益对比。
 
 ### 方式 C：Linux / HiveOS / RaveOS 矿机系统
-1. 从 [最新 Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest) 下载解压 `PRL-PoolHopper-v1.0.3-linux-x64.tar.gz`，执行 `sudo bash install-linux.sh`（加 `--base peryn` 可默认选 1% 费率 Peryn，矿场多机共用加 `--lan`）即可自动注册 `systemd` 开机自启服务；
+1. 从 [最新 Releases](https://github.com/tookqwer/PRL-PoolHopper/releases/latest) 下载解压 `PRL-PoolHopper-v1.0.4-linux-x64.tar.gz`，执行 `sudo bash install-linux.sh`（加 `--base peryn` 可默认选 1% 费率 Peryn，矿场多机共用加 `--lan`）即可自动注册 `systemd` 开机自启服务；
 2. 在 HiveOS 飞行表里把原矿工的矿池地址改为 `127.0.0.1:3333`（原生超频、风扇、看门狗 100% 保留）。详见 [docs/hiveos.zh-CN.md](docs/hiveos.zh-CN.md)。
 
 ---
