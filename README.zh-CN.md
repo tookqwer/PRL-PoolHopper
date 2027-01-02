@@ -3,8 +3,8 @@
 [English](README.md) | 简体中文
 
 > [!IMPORTANT]
-> **这不是独立的挖矿内核，无需更换你正在用的矿工软件！**  
-> PRL-PoolHopper 是一个独立于矿工之外的**轻量本地跳池插件/代理**：保留你原有的矿工软件（**SRBMiner-Multi / BZMiner / KRig / SpinelMiner / redPeaRL / PeakMiner / OneZeroMiner**）与显卡超频设置，只需额外运行本程序并把矿池地址改为 `127.0.0.1:3333`，即可在 **0 停机、不重启矿工** 的前提下自动于 **Kryptex (PPS+，默认) / Peryn (PPS+，1% 费率) ⇄ LuckyPool (PROP)** 之间无缝切换，目标获得约 **+5% ~ +15% 额外 PRL 收益** *（动态参考预估，非固定值、不作收益保证；实际增幅会随矿池出块运气、全网跳池算力规模、矿池实际费率及结算规则实时波动）*。
+> **这不是独立的挖矿内核，必须搭配你自己已适配的 PRL 矿工软件一起使用！**  
+> PRL-PoolHopper 本身不直接算哈希，是一个独立于矿工之外的**轻量本地跳池插件/代理**：需搭配下方已适配的矿工软件（**SRBMiner-Multi / BZMiner / KRig / SpinelMiner / redPeaRL / PeakMiner / OneZeroMiner**），保留你原有的钱包与显卡超频设置，只需额外运行本程序并将矿池地址改为 `127.0.0.1:3333`，即可在 **0 停机、不重启矿工** 的前提下自动于 **Kryptex (PPS+，默认) / Peryn (PPS+，1% 费率) ⇄ LuckyPool (PROP)** 之间无缝切换，目标获得约 **+5% ~ +15% 额外 PRL 收益** *（动态参考预估，非固定值、不作收益保证；实际增幅会随矿池出块运气、全网跳池算力规模、矿池实际费率及结算规则实时波动）*。本地网页 `http://127.0.0.1:13380/` 展示的双池余额均严格按**你本人矿工所连钱包**实时查询。
 
 ```text
 [你原来的 PRL 矿工软件]  ──(指向 127.0.0.1:3333)──▶  [PRL-PoolHopper]  ──(0 停机自动热切)──▶  Kryptex / Peryn (PPS+) ⇄ LuckyPool (PROP)

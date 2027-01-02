@@ -3,9 +3,9 @@
 English | [简体中文](README.zh-CN.md)
 
 > [!IMPORTANT]
-> **Not a standalone miner — keep using your favorite PRL miner!**  
-> PRL-PoolHopper is a lightweight **companion Stratum proxy** that runs alongside your existing miner (**SRBMiner-Multi / BZMiner / KRig / SpinelMiner / redPeaRL / PeakMiner / OneZeroMiner**).  
-> Simply point your miner's pool URL to `127.0.0.1:3333` — **no miner swap, no OC/GPU changes, zero restarts** — to automatically route hashrate between **Kryptex (PPS+, default) / Peryn (PPS+, 1% fee)** and **LuckyPool (PROP)** and target an estimated **~5%–15% extra PRL yield** *(dynamic estimate, not fixed or guaranteed; actual uplift varies with pool luck, competing hopping hashrate, effective pool fees, and payout rule changes)*.
+> **Not a standalone miner — requires your own compatible PRL miner!**  
+> PRL-PoolHopper cannot mine on its own; it is a lightweight **companion Stratum proxy** that must run alongside one of the compatible PRL miners below (**SRBMiner-Multi / BZMiner / KRig / SpinelMiner / redPeaRL / PeakMiner / OneZeroMiner**).  
+> Simply point your miner's pool URL to `127.0.0.1:3333` — **no miner swap, no OC/GPU changes, zero restarts** — to automatically route hashrate between **Kryptex (PPS+, default) / Peryn (PPS+, 1% fee)** and **LuckyPool (PROP)** and target an estimated **~5%–15% extra PRL yield** *(dynamic estimate, not fixed or guaranteed; actual uplift varies with pool luck, competing hopping hashrate, effective pool fees, and payout rule changes)*. All balances shown on the dashboard (`http://127.0.0.1:13380/`) are strictly queried from **your own connected miner wallet**.
 
 ```text
 [Your Existing PRL Miner]  ──(127.0.0.1:3333)──▶  [PRL-PoolHopper]  ──(0-Downtime Hot-Switch)──▶  Kryptex / Peryn (PPS+) ⇄ LuckyPool (PROP)
